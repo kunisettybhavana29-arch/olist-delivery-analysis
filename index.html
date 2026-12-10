@@ -34,7 +34,7 @@ p{max-width:68ch}.muted{color:var(--ink2)}a{color:var(--blue)}
 .top b{font-weight:600}.top nav{display:flex;flex-wrap:wrap;gap:4px 18px}.top a{text-decoration:none}
 .kicker{color:var(--blue);font-weight:600;font-size:14px;margin-bottom:12px}
 h1{font-size:clamp(32px,5.4vw,52px);line-height:1.05;max-width:20ch}
-.lede{font-size:18px;color:var(--ink2);margin:16px 0 26px}
+.solo{font-size:14px;font-weight:500;margin:14px 0 0}.lede{font-size:18px;color:var(--ink2);margin:10px 0 26px}
 .journey{background:var(--soft);border-radius:14px;padding:clamp(16px,3vw,28px)}
 .jrow{margin:0 0 20px}.jrow:last-of-type{margin-bottom:8px}
 .jhead{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:6px}
@@ -57,7 +57,8 @@ h1{font-size:clamp(32px,5.4vw,52px);line-height:1.05;max-width:20ch}
 
 <header class="band"><div class="col">
 <div class="kicker">Business analysis case study · Olist e-commerce</div>
-<h1>Late deliveries cost Olist almost two review stars</h1>
+<h1>Late deliveries cut Olist review scores by 1.7 stars</h1>
+<p class="solo">Solo project · Nov 2026 · SQL, Excel, draw.io, Jira</p>
 <p class="lede">I analysed 96,478 delivered orders from Olist, a Brazilian online marketplace, traced where late orders lose their time, and designed a delay-monitoring solution with requirements, Jira stories and UAT test cases.</p>
 
 <div class="journey" aria-label="Average days in each stage, on-time vs late orders">
@@ -90,7 +91,7 @@ h1{font-size:clamp(32px,5.4vw,52px);line-height:1.05;max-width:20ch}
 </style>
 <section class="band" id="problem" style="border-top:1px solid var(--line)"><div class="col">
 <h2>The problem</h2>
-<p>Olist connects small sellers to big Brazilian marketplaces. When an order arrives late the customer blames the marketplace, leaves a poor review and is less likely to buy again. The operations team only found out about a delay after the customer did.</p>
+<p>Olist connects small sellers to big Brazilian marketplaces. When an order arrives late the customer blames the marketplace, leaves a poor review and is less likely to buy again. There was no early warning, so delays could only be handled after they had happened.</p>
 <div class="qs"><b>What I set out to answer</b>
 <ol><li>How many orders arrive late, and by how much?</li><li>Which stage of the delivery causes the delay?</li><li>Does a late delivery really change the review score?</li><li>Are some regions worse than others?</li><li>What should the business build to catch delays before the customer notices?</li></ol></div>
 <h3 style="margin-top:34px">How I worked</h3>
@@ -132,17 +133,17 @@ h1{font-size:clamp(32px,5.4vw,52px);line-height:1.05;max-width:20ch}
 </div>
 
 <div class="finding">
-<h3>A late delivery costs almost two review stars</h3>
+<h3>A late delivery costs 1.7 review stars</h3>
 <p>On-time orders average 4.29 out of 5 across 88,163 reviews. Late orders average 2.57 across 7,661 reviews, a 40% drop.</p>
 <div class="bars" id="reviews" style="margin-top:14px"></div>
 </div>
 
 <div class="finding">
 <h3>North-eastern states are late two to three times more often than average</h3>
-<p>Of the five states I looked at, Alagoas is worst: almost one order in four arrives late, against 8.1% across all orders.</p>
+<p>I compared five north-eastern states. Alagoas is the worst: almost one order in four arrives late, against 8.1% across all orders.</p>
 <div class="reflab">Dashed line: all orders, 8.1%</div>
 <div class="bars ref" id="states"></div>
-<p class="note">Orders analysed per state: Alagoas 397, Maranhão 717, Piauí 476, Ceará 1,279, Sergipe 335.</p>
+<p class="note">Delivered orders per state: Alagoas 397, Maranhão 717, Piauí 476, Ceará 1,279, Sergipe 335.</p>
 </div>
 </div></section>
 
