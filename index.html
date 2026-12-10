@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olist Delivery Case Study</title>
+<meta name="claude:search" content="A business analysis case study of late deliveries on the Olist e-commerce marketplace. Readers see delivery-stage timelines, review score impact, state-level late rates, AS-IS and TO-BE process flows, a requirements traceability matrix and UAT scenarios. Styled like a journal article with ultramarine and orange charts. Also a BA portfolio page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm analyst's report, finding first, evidence after.
+   IDEA: a journal article about one business problem.
+   PICTURE: two delivery journeys side by side, on-time vs late, split by stage.
+   COLOUR and TYPE: white, ink, ultramarine for on-time, orange for late; Spectral titles, Inter body.
+   LAYOUT: one reading column, wide figures, tables that stack on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--ink2:light-dark(#55524e,#a9a8b8);--line:light-dark(#e6e4ef,#262838);--soft:light-dark(#f4f4fa,#161828);--blue:light-dark(#1d2bd8,#7d86ff);--orange:light-dark(#e2621b,#ff8c4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,4vw,34px);margin-bottom:10px}h3{font-size:21px;margin-bottom:6px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.col{max-width:960px;margin:0 auto}
+p{max-width:68ch}.muted{color:var(--ink2)}a{color:var(--blue)}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink2);font-size:12px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding:14px max(5vw,16px);font-size:14px}
+.top b{font-weight:600}.top nav{display:flex;flex-wrap:wrap;gap:4px 18px}.top a{text-decoration:none}
+.kicker{color:var(--blue);font-weight:600;font-size:14px;margin-bottom:12px}
+h1{font-size:clamp(32px,5.4vw,52px);line-height:1.05;max-width:20ch}
+.lede{font-size:18px;color:var(--ink2);margin:16px 0 26px}
+.journey{background:var(--soft);border-radius:14px;padding:clamp(16px,3vw,28px)}
+.jrow{margin:0 0 20px}.jrow:last-of-type{margin-bottom:8px}
+.jhead{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:6px}
+.jhead span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.track{display:flex;gap:2px;height:46px}
+.seg{border-radius:3px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;position:relative}
+.seg:last-child{border-radius:3px 8px 8px 3px}
+.on .seg{background:var(--blue)}.late .seg{background:var(--orange)}
+.seg.a{opacity:.45}.seg.s{opacity:.7}
+.axis{position:relative;height:18px;font-size:12px;color:var(--ink2);margin-top:4px}.axis span{position:absolute;transform:translateX(-50%)}.axis span:first-child{transform:none}
+.jkey{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--ink2);margin-top:14px}
+.jkey i{display:inline-block;width:22px;height:10px;border-radius:2px;background:var(--ink2);vertical-align:-1px;margin-right:6px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:26px;border-top:1px solid var(--line)}
+.figs div{padding:14px 14px 0 0}.figs b{display:block;font-family:Spectral,serif;font-size:clamp(26px,3.6vw,34px);font-weight:600;line-height:1.1;white-space:nowrap}
+.figs span{font-size:14px;color:var(--ink2)}
+@media(max-width:700px){.figs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}}
+</style>
+<div class="top"><b>Bhavana Kunisetty · Business Analyst</b>
+<nav class="scroll"><a href="#problem">Problem</a><a href="#findings">Findings</a><a href="#process">Process</a><a href="#requirements">Requirements</a><a href="#testing">UAT</a><a href="#contact">Contact</a></nav></div>
+
+<header class="band"><div class="col">
+<div class="kicker">Business analysis case study · Olist e-commerce</div>
+<h1>Late deliveries cost Olist almost two review stars</h1>
+<p class="lede">I analysed 96,478 delivered orders from Olist, a Brazilian online marketplace, traced where late orders lose their time, and designed a delay-monitoring solution with requirements, Jira stories and UAT test cases.</p>
+
+<div class="journey" aria-label="Average days in each stage, on-time vs late orders">
+  <div class="jrow on">
+    <div class="jhead"><span>On-time order, average journey</span><span>10.9 days</span></div>
+    <div class="track" id="tOn"></div>
+  </div>
+  <div class="jrow late">
+    <div class="jhead"><span>Late order, average journey</span><span>31.5 days</span></div>
+    <div class="track" id="tLate"></div>
+  </div>
+  <div class="axis" id="axis"></div>
+  <div class="jkey"><span><i style="opacity:.45"></i>Payment approval</span><span><i style="opacity:.7"></i>Seller processing</span><span><i></i>Carrier transit</span></div>
+</div>
+
+<div class="figs">
+  <div><b>8.11%</b><span>of orders late (7,826)</span></div>
+  <div><b>2.57 / 5</b><span>late-order review score, vs 4.29 on time</span></div>
+  <div><b>+17.8 days</b><span>extra transit on late orders</span></div>
+  <div><b>23.9%</b><span>late rate in Alagoas, the worst state analysed</span></div>
+</div>
+</div></header>
+
+<style>
+.qs{background:var(--soft);border-radius:12px;padding:18px 22px;margin-top:18px}
+.qs ol{margin:8px 0 0;padding-left:20px}.qs li{margin:4px 0}
+.flow{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding:0;list-style:none}
+.flow li{flex:1 1 150px;border:1px solid var(--line);border-radius:10px;padding:14px}
+.flow b{display:block;font-size:15px;margin-bottom:2px}.flow span{font-size:14px;color:var(--ink2)}
+</style>
+<section class="band" id="problem" style="border-top:1px solid var(--line)"><div class="col">
+<h2>The problem</h2>
+<p>Olist connects small sellers to big Brazilian marketplaces. When an order arrives late the customer blames the marketplace, leaves a poor review and is less likely to buy again. The operations team only found out about a delay after the customer did.</p>
+<div class="qs"><b>What I set out to answer</b>
+<ol><li>How many orders arrive late, and by how much?</li><li>Which stage of the delivery causes the delay?</li><li>Does a late delivery really change the review score?</li><li>Are some regions worse than others?</li><li>What should the business build to catch delays before the customer notices?</li></ol></div>
+<h3 style="margin-top:34px">How I worked</h3>
+<ol class="flow">
+<li><b>Data</b><span>Filtered the public Olist dataset to delivered orders</span></li>
+<li><b>SQL and Excel</b><span>Late rate, stage durations, review scores, state late rates</span></li>
+<li><b>Root cause</b><span>Compared each stage for late vs on-time orders</span></li>
+<li><b>Process maps</b><span>AS-IS and TO-BE flows in draw.io</span></li>
+<li><b>Requirements</b><span>5 business requirements and Jira stories ODI-5 to ODI-9</span></li>
+<li><b>Testing</b><span>8 UAT scenarios and a traceability matrix</span></li>
+</ol>
+</div></section>
+
+<style>
+.finding{border-top:1px solid var(--line);padding-top:26px;margin-top:30px}
+.finding:first-of-type{border:0;margin-top:10px;padding-top:0}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--ink2);margin:14px 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.bars{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr);gap:8px 14px;align-items:center}
+.bars .lab{font-size:15px;text-align:right}
+.pair{display:grid;gap:3px}
+.row{display:flex;align-items:center;gap:8px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink2);white-space:nowrap}
+.bar{height:20px;border-radius:0 5px 5px 0;flex:none}
+.ref{position:relative}
+.ref::after{content:"";position:absolute;top:-6px;bottom:-6px;left:var(--x);border-left:2px dashed var(--ink)}
+.reflab{font-size:13px;margin:0 0 6px calc(min(150px,30%) + 14px)}
+@media(max-width:600px){.bars{grid-template-columns:86px minmax(0,1fr)}.bars .lab{font-size:13px}.reflab{margin-left:100px}}
+.note{font-size:14px;color:var(--ink2);margin-top:12px}
+</style>
+<section class="band" id="findings" style="border-top:1px solid var(--line)"><div class="col">
+<h2>What the data shows</h2>
+<p class="muted">Three findings, each one leading to a requirement.</p>
+
+<div class="finding">
+<h3>Transit is where late orders lose most of their time</h3>
+<p>Late orders spend 25.7 days with the carrier against 7.9 days for on-time orders. Seller processing doubles too, from 2.6 to 5.3 days. Payment approval hardly changes.</p>
+<div class="legend"><span><i style="background:var(--blue)"></i>On-time orders</span><span><i style="background:var(--orange)"></i>Late orders</span></div>
+<div class="bars" id="stages"></div>
+</div>
+
+<div class="finding">
+<h3>A late delivery costs almost two review stars</h3>
+<p>On-time orders average 4.29 out of 5 across 88,163 reviews. Late orders average 2.57 across 7,661 reviews, a 40% drop.</p>
+<div class="bars" id="reviews" style="margin-top:14px"></div>
+</div>
+
+<div class="finding">
+<h3>North-eastern states are late two to three times more often than average</h3>
+<p>Of the five states I looked at, Alagoas is worst: almost one order in four arrives late, against 8.1% across all orders.</p>
+<div class="reflab">Dashed line: all orders, 8.1%</div>
+<div class="bars ref" id="states"></div>
+<p class="note">Orders analysed per state: Alagoas 397, Maranhão 717, Piauí 476, Ceará 1,279, Sergipe 335.</p>
+</div>
+</div></section>
+
+<style>
+.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+@media(max-width:760px){.maps{grid-template-columns:minmax(0,1fr)}}
+.map{border:1px solid var(--line);border-radius:12px;padding:18px}
+.map h3{font-size:19px}.map ol{list-style:none;padding:0;margin:14px 0 0}
+.map li{position:relative;padding:9px 12px;border-radius:8px;background:var(--soft);font-size:15px;margin-bottom:18px}
+.map li:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);font-size:13px;color:var(--ink2);line-height:18px}
+.map li small{display:block;color:var(--ink2);font-size:13px}
+.map li.pain{background:color-mix(in srgb,var(--orange) 16%,transparent)}
+.map li.new{background:color-mix(in srgb,var(--blue) 14%,transparent)}
+.map li em{font-style:normal;white-space:nowrap;font-size:12px;font-weight:600;color:var(--blue);margin-left:6px}
+</style>
+<section class="band" id="process" style="border-top:1px solid var(--line)"><div class="col">
+<h2>Process: today and proposed</h2>
+<p class="muted">Today nobody sees a delay until the customer does. In the proposed flow the system watches each milestone and acts first.</p>
+<div class="maps">
+<div class="map"><h3>AS-IS</h3><ol>
+<li>Customer places order</li><li>Payment approved</li><li>Seller packs and ships<small>No processing-time target</small></li><li>Carrier transports<small>No tracking of delivery milestones</small></li>
+<li class="pain">Order arrives late<small>Customer finds out first and leaves a low review</small></li></ol></div>
+<div class="map"><h3>TO-BE</h3><ol>
+<li class="new">Milestones tracked from order to delivery<em>BR-01</em></li><li class="new">Seller processing time monitored<em>BR-03</em></li><li class="new">At-risk orders flagged automatically<em>BR-02</em></li>
+<li class="new">Exception logged with reason and owner<em>BR-04</em></li><li class="new">Customer told about the delay with a revised ETA<em>BR-05</em></li></ol></div>
+</div>
+</div></section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-size:13px;font-weight:600;color:var(--ink2);border-bottom:2px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+</style>
+<section class="band" id="requirements" style="border-top:1px solid var(--line)"><div class="col">
+<h2>Requirements traceability</h2>
+<p class="muted">Every requirement links to a Jira story and the UAT cases that prove it works.</p>
+<table class="stack"><thead><tr><th>ID</th><th>Requirement</th><th>What it does</th><th>Jira</th><th>UAT</th></tr></thead><tbody id="rtm"></tbody></table>
+</div></section>
+
+<section class="band" id="testing" style="border-top:1px solid var(--line)"><div class="col">
+<h2>UAT scenarios</h2>
+<p class="muted">Eight test cases the business would run before sign-off.</p>
+<table class="stack"><thead><tr><th>Test</th><th>Req.</th><th>Scenario</th><th>Expected result</th></tr></thead><tbody id="uat"></tbody></table>
+</div></section>
+
+<style>
+.recs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+@media(max-width:700px){.recs{grid-template-columns:minmax(0,1fr)}}
+.recs div{background:var(--soft);border-radius:12px;padding:18px}.recs b{display:block;margin-bottom:4px}.recs span{color:var(--ink2);font-size:15px}
+footer{border-top:1px solid var(--line);font-size:15px}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:10px}
+</style>
+<section class="band" style="border-top:1px solid var(--line)"><div class="col">
+<h2>Recommendations</h2>
+<div class="recs">
+<div><b>Fix transit first</b><span>It accounts for most of the extra days. Review carrier performance on routes to the north-eastern states.</span></div>
+<div><b>Alert before the customer notices</b><span>Flag orders that miss a milestone so operations can act while there is still time.</span></div>
+<div><b>Set a seller shipping target</b><span>Late orders sit with the seller twice as long. Track processing time per seller and follow up with slow ones.</span></div>
+<div><b>Tell the customer early</b><span>A message with a new ETA is the cheapest way to protect the review score when a delay can't be avoided.</span></div>
+</div>
+</div></section>
+
+<footer class="band" id="contact"><div class="col">
+<h2>Bhavana Kunisetty</h2>
+<p class="muted" style="margin:4px 0 0">Business Analyst · Hyderabad · open to BA and pre-sales roles</p>
+<div class="links"><a href="https://www.linkedin.com/in/bhavana-kunisetty" target="_blank" rel="noopener">LinkedIn</a><span>kunisettybhavana29@gmail.com</span><a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" target="_blank" rel="noopener">Olist dataset on Kaggle</a></div>
+<p class="note">Data: Brazilian E-Commerce Public Dataset by Olist. Stage times are averages per stage.</p>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const stages=[["Payment approval","a",0.42,0.51],["Seller processing","s",2.58,5.32],["Carrier transit","t",7.89,25.68]];
+const MAXJ=32;
+const track=(i,lab)=>stages.map(s=>{const v=s[i];const w=v/MAXJ*100;const txt=s[1]==="t"?`Transit ${v.toFixed(1)}d`:(w>4?v.toFixed(1):"");return `<div class="seg ${s[1]}" style="width:${w}%" title="${esc(s[0])}: ${v} days">${esc(txt)}</div>`}).join("");
+document.getElementById("axis").innerHTML=[0,10,20,30].map(t=>`<span style="left:${t/MAXJ*100}%">${t}${t===0?" days":""}</span>`).join("");
+document.getElementById("tOn").innerHTML=track(2,s=>s[1]==="t"?"Transit":"Seller");
+document.getElementById("tLate").innerHTML=track(3,s=>s[1]==="t"?"Transit":"Seller");
+
+const bars=(id,rows,max,fmt)=>{document.getElementById(id).innerHTML=rows.map(r=>`<div class="lab">${esc(r.l)}</div><div class="pair">${r.v.map(([v,c])=>`<div class="row"><div class="bar" style="width:calc(${v/max} * (100% - 56px));background:var(--${c})"></div>${esc(fmt(v))}</div>`).join("")}</div>`).join("")};
+bars("stages",stages.map(s=>({l:s[0].replace("Payment approval","Approval"),v:[[s[2],"blue"],[s[3],"orange"]]})),26,v=>v.toFixed(2)+" d");
+bars("reviews",[{l:"On-time",v:[[4.29,"blue"]]},{l:"Late",v:[[2.57,"orange"]]}],5,v=>v.toFixed(2)+" / 5");
+const st=[["Alagoas",23.93],["Maranhão",19.67],["Piauí",15.97],["Ceará",15.32],["Sergipe",15.22]];
+bars("states",st.map(s=>({l:s[0],v:[[s[1],"orange"]]})),25,v=>v.toFixed(1)+"%");
+const placeRef=()=>{const g=document.getElementById("states");const lab=g.querySelector(".lab");const bar=g.querySelector(".bar");if(!lab||!bar)return;const left=bar.getBoundingClientRect().left-g.getBoundingClientRect().left;const full=bar.getBoundingClientRect().width/(23.93/25);g.style.setProperty("--x",(left+full*8.11/25)+"px")};
+const ro=new ResizeObserver(placeRef);ro.observe(document.getElementById("states"));
+
+const rtm=[["BR-01","Delivery visibility and tracking","Show order status and delivery milestones","ODI-5","UAT-01, UAT-02"],["BR-02","Automated delay alerts","Flag orders at risk of arriving late","ODI-6","UAT-03"],["BR-03","Seller performance monitoring","Track how long each seller takes to ship","ODI-7","UAT-04"],["BR-04","Exception management","Record and assign delayed-order exceptions","ODI-8","UAT-05, UAT-06"],["BR-05","Customer notifications","Tell customers about delays with a revised ETA","ODI-9","UAT-07, UAT-08"]];
+const uat=[["UAT-01","BR-01","View order delivery status","Correct order status is displayed"],["UAT-02","BR-01","Check delivery milestones","All milestones and dates are displayed"],["UAT-03","BR-02","Identify delayed orders","At-risk orders are flagged"],["UAT-04","BR-03","Calculate seller processing time","Processing duration is calculated correctly"],["UAT-05","BR-04","Record a delayed-order exception","Exception includes order ID, reason and owner"],["UAT-06","BR-04","Escalate an unresolved exception","Exception is assigned for investigation"],["UAT-07","BR-05","Send delay notification","Customer receives delay information and revised ETA"],["UAT-08","BR-05","Check notification details","Order reference and support information are included"]];
+const tr=rows=>rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+document.getElementById("rtm").innerHTML=tr(rtm);
+document.getElementById("uat").innerHTML=tr(uat);
+}
+</script>
+</body>
+</html>
