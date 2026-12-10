@@ -32,4 +32,4 @@ SQL · Excel · draw.io · Jira · Requirements Traceability Matrix · UAT
 
 ## Contact
 
-Bhavana Kunisetty · [LinkedIn](https://www.linkedin.com/in/bhavana-kunisetty) · kunisettybhavana29@gmail.com
+Bhavana Kunisetty · [LinkedIn](https://www.linkedin.com/in/bhavanakunisetty) · kunisettybhavana29@gmail.com
